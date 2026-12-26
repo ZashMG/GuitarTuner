@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الموالف</string>
+    <string name="instrument_guitar6">6 أوتار</string>
+    <string name="instrument_guitar12">12 وترًا</string>
+    <string name="instrument_ukulele">يوكوليلي</string>
+    <string name="auto_mode">تلقائي</string>
+    <string name="auto_mode_on_hint">يتعرّف على الوتر من صوته</string>
+    <string name="auto_mode_off_hint">ضبط الوتر المحدد</string>
+    <string name="status_play">اعزف على وتر</string>
+    <string name="status_in_tune">مضبوط</string>
+    <string name="status_tighten">منخفض – شُدّ الوتر</string>
+    <string name="status_loosen">مرتفع – أرخِ الوتر</string>
+    <string name="cents">%1$s سنت</string>
+    <string name="target_frequency">الهدف %1$s</string>
+    <string name="string_description">الوتر %1$s، النغمة %2$s</string>
+    <string name="string_octave_description">الوتر %1$s، الثاني من الزوج، النغمة %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">يحتاج الموالف إلى الميكروفون لسماع آلتك. تتم معالجة الصوت على هذا الجهاز فقط ولا يُرسل إلى أي مكان.</string>
+    <string name="permission_grant">السماح بالميكروفون</string>
+    <string name="permission_settings">فتح إعدادات التطبيق</string>
+    <string name="microphone_error">تعذّر تشغيل الميكروفون. ربما يستخدمه تطبيق آخر.</string>
+    <string name="retry">إعادة المحاولة</string>
+</resources>

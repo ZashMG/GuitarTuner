@@ -14,13 +14,13 @@ data class InstrumentString(
     val midi: Int,
     val secondary: Boolean = false,
 ) {
-    /** Note name in Czech/German convention, where the note below C is H. */
+    /** International note name; the UI translates B, which is called H in some countries. */
     val noteName: String = NOTE_NAMES[midi % 12]
     val octave: Int = midi / 12 - 1
     val frequency: Double = 440.0 * 2.0.pow((midi - 69) / 12.0)
 
     private companion object {
-        val NOTE_NAMES = listOf("C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "H")
+        val NOTE_NAMES = listOf("C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B")
     }
 }
 
@@ -46,6 +46,6 @@ enum class Instrument(val strings: List<InstrumentString>) {
     ),
 }
 
-/** E2 A2 D3 G3 H3 E4 */
+/** E2 A2 D3 G3 B3 E4 */
 private fun guitarStrings() = listOf(40, 45, 50, 55, 59, 64)
     .mapIndexed { i, midi -> InstrumentString(6 - i, midi) }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Accordeur</string>
+    <string name="instrument_guitar6">6 cordes</string>
+    <string name="instrument_guitar12">12 cordes</string>
+    <string name="instrument_ukulele">Ukulélé</string>
+    <string name="auto_mode">Automatique</string>
+    <string name="auto_mode_on_hint">Reconnaît la corde au son</string>
+    <string name="auto_mode_off_hint">Accordage de la corde choisie</string>
+    <string name="status_play">Jouez une corde</string>
+    <string name="status_in_tune">Accordée</string>
+    <string name="status_tighten">Trop bas – tendez la corde</string>
+    <string name="status_loosen">Trop haut – détendez la corde</string>
+    <string name="cents">%1$s cents</string>
+    <string name="target_frequency">Cible %1$s</string>
+    <string name="string_description">Corde %1$s, note %2$s</string>
+    <string name="string_octave_description">Corde %1$s, seconde de la paire, note %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">L’accordeur a besoin du micro pour entendre votre instrument. Le son est traité uniquement sur cet appareil et n’est envoyé nulle part.</string>
+    <string name="permission_grant">Autoriser le micro</string>
+    <string name="permission_settings">Ouvrir les paramètres de l’application</string>
+    <string name="microphone_error">Impossible de démarrer le micro. Une autre application l’utilise peut-être.</string>
+    <string name="retry">Réessayer</string>
+</resources>

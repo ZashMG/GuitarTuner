@@ -35,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -55,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -66,6 +70,8 @@ import cz.zashmg.guitartuner.InstrumentString
 import cz.zashmg.guitartuner.R
 import cz.zashmg.guitartuner.TunerState
 import cz.zashmg.guitartuner.TunerViewModel
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -236,8 +242,8 @@ private fun ReadingText(state: TunerState) {
         Text(
             text = when {
                 reading != null ->
-                    stringResource(R.string.frequencies, reading.frequency, reading.string.frequency)
-                string != null -> stringResource(R.string.target_frequency, string.frequency)
+                    leftToRight("${hertz(reading.frequency)}  →  ${hertz(reading.string.frequency)}")
+                string != null -> stringResource(R.string.target_frequency, hertz(string.frequency))
                 else -> ""
             },
             style = MaterialTheme.typography.bodyMedium,
@@ -246,23 +252,49 @@ private fun ReadingText(state: TunerState) {
     }
 }
 
-private fun signed(value: Int) = when {
-    value > 0 -> "+$value"
-    value < 0 -> "−${-value}"
-    else -> "0"
+private fun signed(value: Int) = leftToRight(
+    when {
+        value > 0 -> "+$value"
+        value < 0 -> "−${-value}"
+        else -> "0"
+    },
+)
+
+@Composable
+private fun hertz(frequency: Double): String {
+    val locale = LocalConfiguration.current.locales[0]
+    // Western digits everywhere, as in the note octaves and string numbers.
+    val format = remember(locale) {
+        val latinDigits = Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build()
+        NumberFormat.getInstance(latinDigits).apply {
+            minimumFractionDigits = 1
+            maximumFractionDigits = 1
+        }
+    }
+    return leftToRight("${format.format(frequency)} Hz")
 }
+
+/** Keeps signs, numbers and units in order inside right-to-left text. */
+private fun leftToRight(text: String) = "\u2066$text\u2069"
+
+@Composable
+private fun noteName(string: InstrumentString) =
+    if (string.noteName == "B") stringResource(R.string.note_b) else string.noteName
 
 /** One column per string; on a 12-string guitar the second string of each pair is in a lower row. */
 @Composable
 private fun StringPicker(state: TunerState, onSelect: (InstrumentString) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        state.instrument.strings.groupBy { it.secondary }.values.forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { string ->
-                    // Unison strings cannot be told apart by sound, so both light up in auto mode.
-                    val active = state.selected?.let { it == string }
-                        ?: (state.reading?.string?.midi == string.midi)
-                    StringButton(string, active, { onSelect(string) }, Modifier.weight(1f))
+    // Strings keep their physical order in right-to-left languages too.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            state.instrument.strings.groupBy { it.secondary }.values.forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { string ->
+                        // Unison strings cannot be told apart by sound, so both light up in auto mode.
+                        val active = state.selected?.let { it == string }
+                            ?: (state.reading?.string?.midi == string.midi)
+                        StringButton(string, active, { onSelect(string) }, Modifier.weight(1f))
+                    }
                 }
             }
         }
@@ -279,9 +311,8 @@ private fun StringButton(
     val colors = MaterialTheme.colorScheme
     val description = stringResource(
         if (string.secondary) R.string.string_octave_description else R.string.string_description,
-        string.number,
-        string.noteName,
-        string.octave,
+        string.number.toString(),
+        noteName(string) + string.octave,
     )
     Surface(
         selected = active,
@@ -298,14 +329,15 @@ private fun StringButton(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(noteLabel(string), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text("${string.number}.", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            Text(string.number.toString(), style = MaterialTheme.typography.labelMedium, maxLines = 1)
         }
     }
 }
 
 /** Note name with the octave as a subscript, e.g. E₂. */
+@Composable
 private fun noteLabel(string: InstrumentString) = buildAnnotatedString {
-    append(string.noteName)
+    append(noteName(string))
     withStyle(SpanStyle(fontSize = 0.5.em, baselineShift = BaselineShift(-0.2f))) {
         append(string.octave.toString())
     }

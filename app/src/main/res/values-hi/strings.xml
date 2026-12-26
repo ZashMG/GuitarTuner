@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ट्यूनर</string>
+    <string name="instrument_guitar6">6 तार</string>
+    <string name="instrument_guitar12">12 तार</string>
+    <string name="instrument_ukulele">यूकुलेले</string>
+    <string name="auto_mode">स्वचालित</string>
+    <string name="auto_mode_on_hint">आवाज़ से तार पहचानता है</string>
+    <string name="auto_mode_off_hint">चुना हुआ तार ट्यून हो रहा है</string>
+    <string name="status_play">कोई तार बजाएँ</string>
+    <string name="status_in_tune">सुर में है</string>
+    <string name="status_tighten">सुर नीचा है – तार कसें</string>
+    <string name="status_loosen">सुर ऊँचा है – तार ढीला करें</string>
+    <string name="cents">%1$s सेंट</string>
+    <string name="target_frequency">लक्ष्य %1$s</string>
+    <string name="string_description">तार %1$s, स्वर %2$s</string>
+    <string name="string_octave_description">तार %1$s, जोड़ी का दूसरा, स्वर %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">ट्यूनर को आपका वाद्य सुनने के लिए माइक्रोफ़ोन चाहिए। आवाज़ केवल इसी डिवाइस पर प्रोसेस होती है और कहीं भेजी नहीं जाती।</string>
+    <string name="permission_grant">माइक्रोफ़ोन की अनुमति दें</string>
+    <string name="permission_settings">ऐप सेटिंग खोलें</string>
+    <string name="microphone_error">माइक्रोफ़ोन शुरू नहीं हो सका। शायद कोई दूसरा ऐप उसका उपयोग कर रहा है।</string>
+    <string name="retry">फिर से कोशिश करें</string>
+</resources>

@@ -1,6 +1,6 @@
 // Tuning logic without any browser API. Mirrors Instrument.kt, PitchDetector.kt and TunerEngine.kt.
 
-const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'H'];
+const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 
 export const IN_TUNE_CENTS = 5;
 
@@ -16,15 +16,15 @@ function makeString(number, midi, secondary = false) {
   };
 }
 
-const GUITAR = [40, 45, 50, 55, 59, 64]; // E2 A2 D3 G3 H3 E4
+const GUITAR = [40, 45, 50, 55, 59, 64]; // E2 A2 D3 G3 B3 E4
 const guitar = GUITAR.map((midi, i) => makeString(6 - i, midi));
 // The four lower pairs are tuned in octaves, the two upper ones in unison.
 const guitarPairs = GUITAR.map((midi, i) => makeString(6 - i, i < 4 ? midi + 12 : midi, true));
 
 export const INSTRUMENTS = {
-  guitar6: { label: '6 strun', strings: guitar },
-  guitar12: { label: '12 strun', strings: [...guitar, ...guitarPairs] },
-  ukulele: { label: 'Ukulele', strings: [67, 60, 64, 69].map((midi, i) => makeString(4 - i, midi)) },
+  guitar6: { strings: guitar },
+  guitar12: { strings: [...guitar, ...guitarPairs] },
+  ukulele: { strings: [67, 60, 64, 69].map((midi, i) => makeString(4 - i, midi)) },
 };
 
 export const centsBetween = (frequency, target) => 1200 * Math.log2(frequency / target);

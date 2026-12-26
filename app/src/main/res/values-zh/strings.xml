@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">调音器</string>
+    <string name="instrument_guitar6">6弦</string>
+    <string name="instrument_guitar12">12弦</string>
+    <string name="instrument_ukulele">尤克里里</string>
+    <string name="auto_mode">自动</string>
+    <string name="auto_mode_on_hint">根据声音识别琴弦</string>
+    <string name="auto_mode_off_hint">正在调所选琴弦</string>
+    <string name="status_play">请拨动琴弦</string>
+    <string name="status_in_tune">音已调准</string>
+    <string name="status_tighten">偏低 – 请拧紧琴弦</string>
+    <string name="status_loosen">偏高 – 请放松琴弦</string>
+    <string name="cents">%1$s 音分</string>
+    <string name="target_frequency">目标 %1$s</string>
+    <string name="string_description">第%1$s弦，音 %2$s</string>
+    <string name="string_octave_description">第%1$s弦，同组第二根，音 %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">调音器需要使用麦克风来聆听您的乐器。声音仅在本设备上处理，不会发送到任何地方。</string>
+    <string name="permission_grant">允许使用麦克风</string>
+    <string name="permission_settings">打开应用设置</string>
+    <string name="microphone_error">无法启动麦克风，可能有其他应用正在使用。</string>
+    <string name="retry">重试</string>
+</resources>

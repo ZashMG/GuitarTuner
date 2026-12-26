@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Afinador</string>
+    <string name="instrument_guitar6">6 cordas</string>
+    <string name="instrument_guitar12">12 cordas</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="auto_mode">Automático</string>
+    <string name="auto_mode_on_hint">Reconhece a corda pelo som</string>
+    <string name="auto_mode_off_hint">Afinando a corda escolhida</string>
+    <string name="status_play">Toque uma corda</string>
+    <string name="status_in_tune">Afinada</string>
+    <string name="status_tighten">Baixa – aperte a corda</string>
+    <string name="status_loosen">Alta – afrouxe a corda</string>
+    <string name="cents">%1$s cents</string>
+    <string name="target_frequency">Alvo %1$s</string>
+    <string name="string_description">Corda %1$s, nota %2$s</string>
+    <string name="string_octave_description">Corda %1$s, segunda do par, nota %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">O afinador precisa do microfone para ouvir seu instrumento. O som é processado apenas neste dispositivo e não é enviado a lugar nenhum.</string>
+    <string name="permission_grant">Permitir microfone</string>
+    <string name="permission_settings">Abrir configurações do aplicativo</string>
+    <string name="microphone_error">Não foi possível iniciar o microfone. Talvez outro aplicativo o esteja usando.</string>
+    <string name="retry">Tentar novamente</string>
+</resources>

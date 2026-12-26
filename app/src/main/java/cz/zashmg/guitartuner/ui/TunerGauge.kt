@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import cz.zashmg.guitartuner.Reading
 import kotlin.math.PI
@@ -45,7 +46,7 @@ fun TunerGauge(cents: Double?, modifier: Modifier = Modifier) {
     val needleColor = cents?.let(::deviationColor) ?: MaterialTheme.colorScheme.outline
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
     val tickColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = tickColor)
+    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = tickColor, textDirection = TextDirection.Ltr)
     val textMeasurer = rememberTextMeasurer()
 
     Canvas(modifier.fillMaxWidth().aspectRatio(1.75f)) {

@@ -1,12 +1,48 @@
+import { TRANSLATIONS, isRightToLeft, pickLanguage } from './i18n.js';
 import { FRAME_INTERVAL_MS, IN_TUNE_CENTS, INSTRUMENTS, TunerEngine, detectPitch } from './tuner.js';
 
 const $ = (id) => document.getElementById(id);
-const STORAGE_KEY = 'instrument';
+const savedInstrument = load('instrument');
+const savedLanguage = load('language');
 
-let instrument = INSTRUMENTS[loadInstrument()];
+let language = pickLanguage([savedLanguage ?? '', ...navigator.languages]);
+let instrument = INSTRUMENTS[savedInstrument] ?? INSTRUMENTS.guitar6;
 let selected = null; // manually chosen string; null = automatic mode
 let reading = null;
 let engine = new TunerEngine(instrument.strings);
+
+// ---------------------------------------------------------------- language
+
+/** Translated text with {0}, {1}... replaced by the arguments. */
+const t = (key, ...args) => TRANSLATIONS[language][key].replace(/\{(\d)\}/g, (_, i) => args[i]);
+
+/** Keeps signs, numbers and units in order inside right-to-left text. */
+const leftToRight = (text) => `\u2066${text}\u2069`;
+
+$('language').append(...Object.entries(TRANSLATIONS).map(([code, { name }]) => new Option(name, code)));
+$('language').addEventListener('change', (event) => {
+  language = event.target.value;
+  save('language', language);
+  translate();
+  render();
+});
+
+/** Fills in the texts that depend only on the language. */
+function translate() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = isRightToLeft(language) ? 'rtl' : 'ltr';
+  document.title = t('appName');
+  $('title').textContent = t('appName');
+  $('language').value = language;
+  $('language').setAttribute('aria-label', t('language'));
+  $('instruments').setAttribute('aria-label', t('instrument'));
+  $('strings').setAttribute('aria-label', t('strings'));
+  $('auto-label').textContent = t('auto');
+  for (const button of $('instruments').children) button.textContent = t(button.dataset.key);
+  $('message').textContent = t(message);
+  $('start-button').textContent = t(message === 'rationale' || message === 'tap' ? 'start' : 'retry');
+  buildStrings();
+}
 
 // ---------------------------------------------------------------- controls
 
@@ -23,11 +59,10 @@ function configure(newInstrument, newSelected) {
 for (const [key, item] of Object.entries(INSTRUMENTS)) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = item.label;
   button.dataset.key = key;
   button.addEventListener('click', () => {
     if (item === instrument) return;
-    saveInstrument(key);
+    save('instrument', key);
     configure(item, selected && item.strings[0]);
   });
   $('instruments').append(button);
@@ -44,26 +79,26 @@ function buildStrings() {
   $('strings').replaceChildren(...instrument.strings.map((string) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.innerHTML = `${noteHtml(string)}<small>${string.number}.</small>`;
-    const pair = string.secondary ? ', druhá z dvojice' : '';
-    button.setAttribute('aria-label', `Struna ${string.number}${pair}, tón ${string.note}${string.octave}`);
+    button.innerHTML = `${noteHtml(string)}<small>${string.number}</small>`;
+    button.setAttribute('aria-label',
+      t(string.secondary ? 'stringPair' : 'string', string.number, noteName(string) + string.octave));
     button.addEventListener('click', () => configure(instrument, string));
     return button;
   }));
 }
 
-// Storage can be blocked by the browser; the choice is then simply not remembered.
-function loadInstrument() {
+// Storage can be blocked by the browser; choices are then simply not remembered.
+function load(key) {
   try {
-    const key = localStorage.getItem(STORAGE_KEY);
-    if (Object.hasOwn(INSTRUMENTS, key)) return key;
-  } catch { /* use the default */ }
-  return 'guitar6';
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
-function saveInstrument(key) {
+function save(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEY, key);
+    localStorage.setItem(key, value);
   } catch { /* not remembered */ }
 }
 
@@ -103,15 +138,20 @@ function buildGauge() {
   $('ticks').innerHTML = ticks;
 }
 
-const noteHtml = (string) => `${string.note}<sub>${string.octave}</sub>`;
+// B is called H in some countries.
+const noteName = (string) => (string.note === 'B' ? t('noteB') : string.note);
+const noteHtml = (string) => `${noteName(string)}<sub>${string.octave}</sub>`;
 const signed = (value) => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : '0');
-const hertz = (value) =>
-  `${value.toLocaleString('cs', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Hz`;
+// Western digits everywhere, as in the note octaves and string numbers.
+const hertz = (value) => leftToRight(`${value.toLocaleString(`${language}-u-nu-latn`, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})} Hz`);
 
 function describe(cents) {
-  if (Math.abs(cents) <= IN_TUNE_CENTS) return ['Naladěno', 'var(--in-tune)'];
+  if (Math.abs(cents) <= IN_TUNE_CENTS) return [t('inTune'), 'var(--in-tune)'];
   const color = Math.abs(cents) <= 20 ? 'var(--close)' : 'var(--off)';
-  return [cents < 0 ? 'Nízko – utáhni strunu' : 'Vysoko – povol strunu', color];
+  return [t(cents < 0 ? 'tighten' : 'loosen'), color];
 }
 
 function setText(element, text) {
@@ -125,7 +165,7 @@ function render() {
     button.setAttribute('aria-pressed', INSTRUMENTS[button.dataset.key] === instrument);
   }
   $('auto').checked = selected === null;
-  setText($('auto-hint'), selected ? 'Ladíš vybranou strunu' : 'Strunu poznám podle zvuku');
+  setText($('auto-hint'), t(selected ? 'autoOff' : 'autoOn'));
 
   [...$('strings').children].forEach((button, i) => {
     const string = instrument.strings[i];
@@ -138,14 +178,14 @@ function render() {
 
   const [status, color] = reading
     ? describe(reading.cents)
-    : ['Zahraj na strunu', 'var(--muted)'];
+    : [t('play'), 'var(--muted)'];
   setText($('status'), status);
   document.documentElement.style.setProperty('--state', color);
 
-  setText($('cents'), reading ? `${signed(Math.round(reading.cents))} centů` : '');
+  setText($('cents'), reading ? t('cents', leftToRight(signed(Math.round(reading.cents)))) : '');
   setText($('frequency'), reading
-    ? `${hertz(reading.frequency)} → ${hertz(string.frequency)}`
-    : string ? `Cíl ${hertz(string.frequency)}` : '');
+    ? leftToRight(`${hertz(reading.frequency)} → ${hertz(string.frequency)}`)
+    : string ? t('target', hertz(string.frequency)) : '');
 
   const position = Math.max(-RANGE_CENTS, Math.min(RANGE_CENTS, reading?.cents ?? 0));
   $('needle').style.transform = `rotate(${angleOf(position)}deg)`;
@@ -158,6 +198,7 @@ function render() {
 
 let audio = null; // { context, stream, timer, wakeLock } while listening
 let starting = false;
+let message = 'rationale'; // translation key of the text shown while not listening
 let resumeOnReturn = false;
 
 async function start() {
@@ -168,13 +209,17 @@ async function start() {
   let context;
   try {
     if (!navigator.mediaDevices) throw new DOMException('Insecure context', 'NotSupportedError');
-    // Created before the first await so that it still counts as started by the tap.
-    context = new AudioContext();
     stream = await navigator.mediaDevices.getUserMedia({
       // Voice processing distorts decaying strings.
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
-    await context.resume();
+    // With the microphone running, browsers usually let sound processing start without a tap.
+    context = new AudioContext();
+    if (!(await isRunning(context))) {
+      showStart('tap');
+      $('start-button').disabled = false;
+      await Promise.race([context.resume(), nextTap().then(() => context.resume())]);
+    }
 
     const analyser = context.createAnalyser();
     analyser.fftSize = context.sampleRate > 50000 ? 8192 : 4096;
@@ -190,7 +235,7 @@ async function start() {
     audio = { context, stream, timer, wakeLock: null };
     stream.getAudioTracks()[0].addEventListener('ended', () => {
       stop();
-      showStart('Mikrofon se odpojil.');
+      showStart('disconnected');
     });
     $('start').hidden = true;
     keepScreenOn(audio);
@@ -240,27 +285,36 @@ async function keepScreenOn(session) {
   } catch { /* unsupported or refused, e.g. in battery saver; tuning works without it */ }
 }
 
-function showStart(message) {
-  $('message').textContent = message;
-  $('start-button').textContent = 'Zkusit znovu';
-  $('start').hidden = false;
+/** Whether the context runs, giving it a moment to start by itself. */
+async function isRunning(context) {
+  await Promise.race([context.resume(), new Promise((resolve) => setTimeout(resolve, 500))]);
+  return context.state === 'running';
 }
 
+const nextTap = () =>
+  new Promise((resolve) => document.addEventListener('click', resolve, { once: true, capture: true }));
+
+function showStart(key) {
+  message = key;
+  $('start').hidden = false;
+  translate();
+}
+
+/** Translation key of the explanation for a failed start. */
 function errorMessage(error) {
   switch (error.name) {
-    case 'NotAllowedError':
-      return 'Přístup k mikrofonu je zakázaný. Povol ho v nastavení stránky (ikona vlevo od adresy). '
-        + 'Na firemním telefonu ho může blokovat správce.';
-    case 'NotFoundError':
-      return 'Nenašel jsem žádný mikrofon.';
-    case 'NotSupportedError':
-      return 'Prohlížeč tu mikrofon neumožňuje. Otevři stránku přes https v aktuálním prohlížeči.';
-    default:
-      return 'Mikrofon se nepodařilo spustit. Možná ho používá jiná aplikace.';
+    case 'NotAllowedError': return 'notAllowed';
+    case 'NotFoundError': return 'notFound';
+    case 'NotSupportedError': return 'notSupported';
+    default: return 'micError';
   }
 }
 
 $('start-button').addEventListener('click', start);
 buildGauge();
-buildStrings();
+translate();
 render();
+
+// Start listening right away; a page opened in the background waits until it is shown.
+if (document.hidden) resumeOnReturn = true;
+else start();

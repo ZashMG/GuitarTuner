@@ -1,7 +1,7 @@
 {
-  "name": "Ladička",
-  "short_name": "Ladička",
-  "lang": "cs",
+  "name": "Guitar Tuner",
+  "short_name": "Tuner",
+  "lang": "en",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#14171c",

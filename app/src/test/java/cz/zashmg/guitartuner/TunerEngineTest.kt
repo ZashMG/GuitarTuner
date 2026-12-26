@@ -22,8 +22,8 @@ class TunerEngineTest {
         fun notes(instrument: Instrument) =
             instrument.strings.joinToString(" ") { it.noteName + it.octave }
 
-        assertEquals("E2 A2 D3 G3 H3 E4", notes(Instrument.GUITAR_6))
-        assertEquals("E2 A2 D3 G3 H3 E4 E3 A3 D4 G4 H3 E4", notes(Instrument.GUITAR_12))
+        assertEquals("E2 A2 D3 G3 B3 E4", notes(Instrument.GUITAR_6))
+        assertEquals("E2 A2 D3 G3 B3 E4 E3 A3 D4 G4 B3 E4", notes(Instrument.GUITAR_12))
         assertEquals("G4 C4 E4 A4", notes(Instrument.UKULELE))
         assertEquals(82.41, Instrument.GUITAR_6.strings.first().frequency, 0.01)
     }

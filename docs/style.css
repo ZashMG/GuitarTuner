@@ -42,6 +42,19 @@ button {
 button:focus-visible, .auto:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 button[aria-pressed="true"] { background: var(--selected); border-color: var(--in-tune); }
 
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { margin: 0; font-size: 20px; }
+#language {
+  min-height: 40px;
+  max-width: 60%;
+  padding: 0 10px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
 #instruments { display: flex; gap: 8px; }
 #instruments button { flex: 1; min-height: 44px; padding: 0 4px; border-radius: 22px; font-weight: 500; }
 

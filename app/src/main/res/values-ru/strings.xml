@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Тюнер</string>
+    <string name="instrument_guitar6">6 струн</string>
+    <string name="instrument_guitar12">12 струн</string>
+    <string name="instrument_ukulele">Укулеле</string>
+    <string name="auto_mode">Автоматически</string>
+    <string name="auto_mode_on_hint">Определяет струну по звуку</string>
+    <string name="auto_mode_off_hint">Настройка выбранной струны</string>
+    <string name="status_play">Сыграйте на струне</string>
+    <string name="status_in_tune">Настроено</string>
+    <string name="status_tighten">Низко – подтяните струну</string>
+    <string name="status_loosen">Высоко – ослабьте струну</string>
+    <string name="cents">%1$s центов</string>
+    <string name="target_frequency">Цель %1$s</string>
+    <string name="string_description">Струна %1$s, нота %2$s</string>
+    <string name="string_octave_description">Струна %1$s, вторая в паре, нота %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">Тюнеру нужен микрофон, чтобы слышать ваш инструмент. Звук обрабатывается только на этом устройстве и никуда не отправляется.</string>
+    <string name="permission_grant">Разрешить микрофон</string>
+    <string name="permission_settings">Открыть настройки приложения</string>
+    <string name="microphone_error">Не удалось включить микрофон. Возможно, его использует другое приложение.</string>
+    <string name="retry">Повторить</string>
+</resources>

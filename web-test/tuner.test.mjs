@@ -1,6 +1,7 @@
 // Run with: node --test web-test/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { TRANSLATIONS, pickLanguage } from '../docs/i18n.js';
 import { INSTRUMENTS, TunerEngine, centsBetween, detectPitch } from '../docs/tuner.js';
 
 const strings = Object.values(INSTRUMENTS).flatMap((instrument) => instrument.strings);
@@ -25,8 +26,8 @@ function play(engine, frequency, frames = 10) {
 
 test('instruments have the standard tuning', () => {
   const notes = (key) => INSTRUMENTS[key].strings.map((s) => s.note + s.octave).join(' ');
-  assert.equal(notes('guitar6'), 'E2 A2 D3 G3 H3 E4');
-  assert.equal(notes('guitar12'), 'E2 A2 D3 G3 H3 E4 E3 A3 D4 G4 H3 E4');
+  assert.equal(notes('guitar6'), 'E2 A2 D3 G3 B3 E4');
+  assert.equal(notes('guitar12'), 'E2 A2 D3 G3 B3 E4 E3 A3 D4 G4 B3 E4');
   assert.equal(notes('ukulele'), 'G4 C4 E4 A4');
 });
 
@@ -76,4 +77,20 @@ test('manual mode compares with the selected string and the reading fades after 
   assert.ok(Math.abs(reading.cents - 500) < 0.01);
   assert.equal(play(engine, null, 20), reading);
   assert.equal(play(engine, null, 100), null);
+});
+
+test('all languages have the same texts and placeholders', () => {
+  const shape = (texts) => Object.entries(texts)
+    .map(([key, text]) => key + (text.match(/\{\d\}/g) ?? []).sort().join(''));
+  for (const [code, texts] of Object.entries(TRANSLATIONS)) {
+    assert.deepEqual(shape(texts), shape(TRANSLATIONS.en), code);
+    assert.ok(Object.values(texts).every(Boolean), code);
+  }
+});
+
+test('language follows the preferences and falls back to English', () => {
+  assert.equal(pickLanguage(['', 'pt-BR', 'en']), 'pt');
+  assert.equal(pickLanguage(['de-DE', 'cs']), 'cs');
+  assert.equal(pickLanguage(['in-ID']), 'id');
+  assert.equal(pickLanguage(['ja']), 'en');
 });

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Penala</string>
+    <string name="instrument_guitar6">6 senar</string>
+    <string name="instrument_guitar12">12 senar</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="auto_mode">Otomatis</string>
+    <string name="auto_mode_on_hint">Mengenali senar dari suaranya</string>
+    <string name="auto_mode_off_hint">Menyetem senar yang dipilih</string>
+    <string name="status_play">Petik satu senar</string>
+    <string name="status_in_tune">Sudah pas</string>
+    <string name="status_tighten">Rendah – kencangkan senar</string>
+    <string name="status_loosen">Tinggi – kendurkan senar</string>
+    <string name="cents">%1$s sen</string>
+    <string name="target_frequency">Target %1$s</string>
+    <string name="string_description">Senar %1$s, nada %2$s</string>
+    <string name="string_octave_description">Senar %1$s, pasangan kedua, nada %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">Penala memerlukan mikrofon untuk mendengar instrumen Anda. Suara hanya diproses di perangkat ini dan tidak dikirim ke mana pun.</string>
+    <string name="permission_grant">Izinkan mikrofon</string>
+    <string name="permission_settings">Buka setelan aplikasi</string>
+    <string name="microphone_error">Mikrofon tidak dapat dijalankan. Mungkin sedang dipakai aplikasi lain.</string>
+    <string name="retry">Coba lagi</string>
+</resources>

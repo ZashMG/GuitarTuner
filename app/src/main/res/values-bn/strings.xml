@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">টিউনার</string>
+    <string name="instrument_guitar6">6 তার</string>
+    <string name="instrument_guitar12">12 তার</string>
+    <string name="instrument_ukulele">ইউকুলেলে</string>
+    <string name="auto_mode">স্বয়ংক্রিয়</string>
+    <string name="auto_mode_on_hint">শব্দ শুনে তার চিনে নেয়</string>
+    <string name="auto_mode_off_hint">বাছাই করা তার টিউন হচ্ছে</string>
+    <string name="status_play">একটি তার বাজান</string>
+    <string name="status_in_tune">সুরে আছে</string>
+    <string name="status_tighten">সুর নিচু – তার টানটান করুন</string>
+    <string name="status_loosen">সুর উঁচু – তার ঢিলা করুন</string>
+    <string name="cents">%1$s সেন্ট</string>
+    <string name="target_frequency">লক্ষ্য %1$s</string>
+    <string name="string_description">তার %1$s, স্বর %2$s</string>
+    <string name="string_octave_description">তার %1$s, জোড়ার দ্বিতীয়টি, স্বর %2$s</string>
+    <string name="note_b">B</string>
+    <string name="permission_rationale">আপনার বাদ্যযন্ত্র শোনার জন্য টিউনারের মাইক্রোফোন দরকার। শব্দ শুধু এই ডিভাইসেই প্রক্রিয়া করা হয়, কোথাও পাঠানো হয় না।</string>
+    <string name="permission_grant">মাইক্রোফোনের অনুমতি দিন</string>
+    <string name="permission_settings">অ্যাপ সেটিংস খুলুন</string>
+    <string name="microphone_error">মাইক্রোফোন চালু করা যায়নি। হয়তো অন্য কোনো অ্যাপ এটি ব্যবহার করছে।</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+</resources>
