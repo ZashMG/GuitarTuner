@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ladička</string>
+
+    <string name="instrument_guitar6">6 strun</string>
+    <string name="instrument_guitar12">12 strun</string>
+    <string name="instrument_ukulele">Ukulele</string>
+
+    <string name="auto_mode">Automaticky</string>
+    <string name="auto_mode_on_hint">Strunu poznám podle zvuku</string>
+    <string name="auto_mode_off_hint">Ladíš vybranou strunu</string>
+
+    <string name="status_play">Zahraj na strunu</string>
+    <string name="status_in_tune">Naladěno</string>
+    <string name="status_tighten">Nízko – utáhni strunu</string>
+    <string name="status_loosen">Vysoko – povol strunu</string>
+
+    <string name="cents">%1$s centů</string>
+    <string name="frequencies">%1$.1f Hz  →  %2$.1f Hz</string>
+    <string name="target_frequency">Cíl %1$.1f Hz</string>
+    <string name="string_description">Struna %1$d, tón %2$s%3$d</string>
+    <string name="string_octave_description">Struna %1$d, druhá z dvojice, tón %2$s%3$d</string>
+
+    <string name="permission_rationale">Ladička potřebuje mikrofon, aby slyšela tvůj nástroj. Zvuk se zpracovává jen v telefonu a nikam se neukládá.</string>
+    <string name="permission_grant">Povolit mikrofon</string>
+    <string name="permission_settings">Otevřít nastavení aplikace</string>
+    <string name="microphone_error">Mikrofon se nepodařilo spustit. Možná ho používá jiná aplikace.</string>
+    <string name="retry">Zkusit znovu</string>
+</resources>
