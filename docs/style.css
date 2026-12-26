@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  --background: #14171c;
+  --text: #f2f4f7;
+  --muted: #a9b1bd;
+  --surface: #252a32;
+  --outline: #4a5260;
+  --in-tune: #5bd68a;
+  --close: #f2c14e;
+  --off: #f2745f;
+  --selected: #2c5c40;
+  --state: var(--muted);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+}
+
+button {
+  border: 2px solid transparent;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible, .auto:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--selected); border-color: var(--in-tune); }
+
+#instruments { display: flex; gap: 8px; }
+#instruments button { flex: 1; min-height: 44px; padding: 0 4px; border-radius: 22px; font-weight: 500; }
+
+.auto { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+.auto strong, .auto small { display: block; }
+.auto small { color: var(--muted); font-size: 14px; }
+#auto {
+  appearance: none;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle at 16px 50%, var(--muted) 9px, transparent 10px) var(--surface);
+  cursor: pointer;
+  outline: none;
+}
+#auto:checked { background: radial-gradient(circle at 36px 50%, #08210f 11px, transparent 12px) var(--in-tune); }
+
+#gauge { display: block; width: 100%; }
+#gauge path { fill: none; stroke-width: 12; }
+#track { stroke: var(--surface); stroke-linecap: round; }
+#target { stroke: var(--in-tune); }
+#deviation { stroke: var(--state); opacity: .5; }
+#ticks line { stroke: var(--muted); stroke-linecap: round; }
+#ticks text { fill: var(--muted); font-size: 12px; text-anchor: middle; dominant-baseline: middle; }
+#needle { transform-origin: 175px 186px; transition: transform .15s ease-out; }
+#needle line { stroke: var(--state); stroke-width: 4.5; stroke-linecap: round; }
+#needle circle { fill: var(--state); }
+
+#reading { text-align: center; }
+#note { color: var(--state); font-size: 72px; font-weight: 700; line-height: 1.1; }
+#note sub, #strings sub { font-size: .5em; line-height: 0; vertical-align: baseline; position: relative; top: .2em; }
+#status { color: var(--state); font-size: 22px; }
+#cents, #frequency { min-height: 1.4em; font-variant-numeric: tabular-nums; }
+#frequency { color: var(--muted); font-size: 14px; }
+
+#strings { display: grid; gap: 8px; }
+#strings button { height: 64px; padding: 0; border-radius: 14px; font-size: 20px; font-weight: 600; line-height: 1.2; }
+#strings small { display: block; font-size: 12px; font-weight: 500; }
+
+#start { text-align: center; }
+#start p { margin: 0 0 12px; color: var(--muted); }
+#start-button { min-height: 48px; padding: 0 28px; border-radius: 24px; background: var(--in-tune); color: #08210f; font-weight: 600; }

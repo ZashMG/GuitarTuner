@@ -16,6 +16,20 @@ Používá se standardní ladění (A4 = 440 Hz) a české názvy tónů (H mís
 
 Zvuk se zpracovává jen v telefonu, aplikace nemá přístup k internetu.
 
+## Webová verze
+
+Složka `docs/` obsahuje stejnou ladičku jako statickou stránku bez sestavování, pro telefony, kam nejde instalovat APK.
+Mikrofon funguje jen přes `https` nebo na `localhost`:
+
+```
+python3 -m http.server -d docs     # http://localhost:8000
+node --test web-test/tuner.test.mjs
+```
+
+Zveřejnění: Settings → Pages → Deploy from a branch → větev a složka `/docs`.
+
+Logika v `docs/tuner.js` odpovídá Kotlin třídám níže; změny ladění dělej na obou místech.
+
 ## Sestavení
 
 Otevři projekt v Android Studiu, nebo spusť (JDK 17+, Android SDK 36):
